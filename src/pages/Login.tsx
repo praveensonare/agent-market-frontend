@@ -122,54 +122,50 @@ export default function Login() {
       </div>
 
       {/* Login Box */}
-      <div className="relative z-10 w-full max-w-md mr-0 lg:mr-20">
-        <div className="glass-morphism rounded-2xl shadow-2xl p-8 border border-white/20">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800 mb-2">Sign In</h2>
-            <p className="text-gray-600">Access your Agent World account</p>
+      <div className="relative z-10 w-full max-w-sm mr-0 lg:mr-16">
+        <div className="glass-morphism rounded-2xl shadow-2xl p-5 border border-white/20">
+          <div className="text-center mb-4">
+            <h2 className="text-2xl font-bold text-gray-800 mb-1">Sign In</h2>
+            <p className="text-sm text-gray-600">Access your Agent World account</p>
           </div>
 
           {/* Role Selection */}
-          <div className="mb-6">
-            <label className="block text-sm font-semibold text-gray-700 mb-3">I am a:</label>
-            <div className="flex space-x-4">
-              <label className="flex-1 relative">
-                <input
-                  type="radio"
-                  name="role"
-                  value="consumer"
-                  checked={role === 'consumer'}
-                  onChange={(e) => setRole(e.target.value as UserRole)}
-                  className="peer sr-only"
-                />
-                <div className="cursor-pointer rounded-lg border-2 border-gray-300 p-4 text-center transition-all peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:ring-2 peer-checked:ring-blue-200 hover:border-blue-300">
-                  <svg className="w-8 h-8 mx-auto mb-2 text-gray-600 peer-checked:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg>
-                  <span className="font-semibold text-gray-700">Consumer</span>
-                </div>
-              </label>
-              <label className="flex-1 relative">
-                <input
-                  type="radio"
-                  name="role"
-                  value="sme"
-                  checked={role === 'sme'}
-                  onChange={(e) => setRole(e.target.value as UserRole)}
-                  className="peer sr-only"
-                />
-                <div className="cursor-pointer rounded-lg border-2 border-gray-300 p-4 text-center transition-all peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:ring-2 peer-checked:ring-purple-200 hover:border-purple-300">
-                  <svg className="w-8 h-8 mx-auto mb-2 text-gray-600 peer-checked:text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                  <span className="font-semibold text-gray-700">SME</span>
-                </div>
-              </label>
+          <div className="mb-4">
+            <div className="flex items-center space-x-3">
+              <span className="text-sm font-medium text-gray-700">I am a:</span>
+              <div className="flex space-x-2">
+                <label className="relative">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="consumer"
+                    checked={role === 'consumer'}
+                    onChange={(e) => setRole(e.target.value as UserRole)}
+                    className="peer sr-only"
+                  />
+                  <div className="cursor-pointer rounded-md border-2 border-gray-300 px-3 py-1 text-sm transition-all peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-blue-300">
+                    <span className="font-medium">Consumer</span>
+                  </div>
+                </label>
+                <label className="relative">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="sme"
+                    checked={role === 'sme'}
+                    onChange={(e) => setRole(e.target.value as UserRole)}
+                    className="peer sr-only"
+                  />
+                  <div className="cursor-pointer rounded-md border-2 border-gray-300 px-3 py-1 text-sm transition-all peer-checked:border-purple-500 peer-checked:bg-purple-50 peer-checked:text-purple-700 hover:border-purple-300">
+                    <span className="font-medium">SME</span>
+                  </div>
+                </label>
+              </div>
             </div>
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-3">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                 Email / ID
@@ -179,7 +175,7 @@ export default function Login() {
                 type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition text-sm"
                 placeholder="Enter your email or ID"
                 required
               />
@@ -194,7 +190,7 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                className="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition text-sm"
                 placeholder="Enter your password"
                 required
               />
@@ -203,18 +199,18 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg text-sm"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
           {/* Divider */}
-          <div className="relative my-6">
+          <div className="relative my-4">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-gray-300"></div>
             </div>
-            <div className="relative flex justify-center text-sm">
+            <div className="relative flex justify-center text-xs">
               <span className="px-2 bg-white text-gray-500">Or continue with</span>
             </div>
           </div>
@@ -223,9 +219,9 @@ export default function Login() {
           <button
             onClick={handleGoogleLogin}
             disabled={loading}
-            className="w-full flex items-center justify-center space-x-3 bg-white border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-50 hover:border-gray-400 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center space-x-2 bg-white border-2 border-gray-300 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-50 hover:border-gray-400 transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed text-sm"
           >
-            <svg className="w-5 h-5" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
               <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
@@ -235,7 +231,7 @@ export default function Login() {
           </button>
 
           {/* Additional Links */}
-          <div className="mt-6 text-center text-sm text-gray-600">
+          <div className="mt-4 text-center text-xs text-gray-600">
             <a href="#" className="hover:text-blue-600 transition">Forgot password?</a>
             <span className="mx-2">•</span>
             <a href="#" className="hover:text-blue-600 transition">Create account</a>
