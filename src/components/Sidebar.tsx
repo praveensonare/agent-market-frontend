@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth, UserRole } from '../context/AuthContext'
 
@@ -9,9 +9,11 @@ interface SidebarProps {
 export default function Sidebar({ role }: SidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const { user, logout } = useAuth()
+  const profileMenuRef = useRef<HTMLDivElement>(null)
 
   const basePath = role === 'consumer' ? '/user' : '/sme'
 
@@ -52,26 +54,53 @@ export default function Sidebar({ role }: SidebarProps) {
 
   const isActive = (path: string) => location.pathname === path
 
+  // Click outside to close profile menu
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setShowProfileMenu(false)
+      }
+    }
+
+    if (showProfileMenu) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [showProfileMenu])
+
   return (
     <>
+      {/* Mobile Hamburger Menu Button */}
+      <button
+        onClick={() => setIsMobileOpen(!isMobileOpen)}
+        className="fixed top-4 left-4 z-50 lg:hidden bg-slate-900 p-2 rounded-lg shadow-lg hover:bg-slate-800 transition-colors"
+      >
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
       {/* Mobile overlay */}
-      {!isCollapsed && (
+      {isMobileOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
-          onClick={() => setIsCollapsed(true)}
+          onClick={() => setIsMobileOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <div
-        className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 text-white z-30 transition-all duration-300 ease-in-out shadow-2xl ${
+        className={`fixed left-0 top-0 h-full bg-gradient-to-b from-slate-900 to-slate-800 text-white z-30 transition-all duration-300 ease-in-out shadow-2xl flex flex-col ${
           isCollapsed ? 'w-20' : 'w-64'
-        }`}
+        } ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}
       >
-        {/* Toggle Button */}
+        {/* Toggle Button - Desktop Only */}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="absolute -right-3 top-6 bg-blue-600 rounded-full p-1.5 shadow-lg hover:bg-blue-700 transition-colors z-40"
+          className="hidden lg:block absolute -right-3 top-6 bg-blue-600 rounded-full p-1.5 shadow-lg hover:bg-blue-700 transition-colors z-40"
         >
           <svg
             className={`w-4 h-4 transition-transform ${isCollapsed ? 'rotate-180' : ''}`}
@@ -101,11 +130,14 @@ export default function Sidebar({ role }: SidebarProps) {
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 py-6 px-3 space-y-2">
+        <nav className="py-6 px-3 space-y-2">
           {navigationItems.map((item) => (
             <button
               key={item.name}
-              onClick={() => navigate(item.path)}
+              onClick={() => {
+                navigate(item.path)
+                setIsMobileOpen(false)
+              }}
               className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
                 isActive(item.path)
                   ? 'bg-blue-600 text-white shadow-lg'
@@ -119,9 +151,12 @@ export default function Sidebar({ role }: SidebarProps) {
           ))}
         </nav>
 
+        {/* Spacer to push profile to bottom */}
+        <div className="flex-1"></div>
+
         {/* Bottom Section - User Profile */}
-        <div className="border-t border-slate-700 p-3">
-          <div className="relative">
+        <div className="border-t border-slate-700 p-3 mt-auto">
+          <div className="relative" ref={profileMenuRef}>
             <button
               onClick={() => setShowProfileMenu(!showProfileMenu)}
               className="w-full flex items-center space-x-3 px-3 py-3 rounded-lg hover:bg-slate-700 transition-all"
@@ -142,7 +177,7 @@ export default function Sidebar({ role }: SidebarProps) {
             {/* Profile Menu */}
             {showProfileMenu && (
               <div
-                className={`absolute bottom-full mb-2 bg-white text-gray-800 rounded-lg shadow-xl overflow-hidden ${
+                className={`absolute bottom-full mb-2 bg-white text-gray-800 rounded-lg shadow-xl overflow-hidden z-50 ${
                   isCollapsed ? 'left-full ml-2' : 'left-0 right-0'
                 }`}
               >
@@ -185,8 +220,8 @@ export default function Sidebar({ role }: SidebarProps) {
         </div>
       </div>
 
-      {/* Main content spacer */}
-      <div className={`transition-all duration-300 ${isCollapsed ? 'ml-20' : 'ml-64'}`} />
+      {/* Main content spacer - Desktop only */}
+      <div className={`hidden lg:block transition-all duration-300 ${isCollapsed ? 'ml-20' : 'ml-64'}`} />
     </>
   )
 }
