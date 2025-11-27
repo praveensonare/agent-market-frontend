@@ -1,8 +1,10 @@
+import { useNavigate } from 'react-router-dom'
 import Sidebar from '../../components/Sidebar'
 import { useAuth } from '../../context/AuthContext'
 
 export default function SMEDashboard() {
   const { user } = useAuth()
+  const navigate = useNavigate()
 
   const stats = [
     { label: 'Total Revenue', value: '$45,230', change: '+12.5%', icon: '💵' },
@@ -146,7 +148,10 @@ export default function SMEDashboard() {
           <h2 className="text-2xl font-bold mb-4">Grow Your Agent Business</h2>
           <p className="mb-6 text-purple-100">Create new agents and reach more customers</p>
           <div className="flex flex-wrap gap-4">
-            <button className="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors">
+            <button
+              onClick={() => navigate('/sme/agent', { state: { openCreateModal: true } })}
+              className="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 transition-colors"
+            >
               Create New Agent
             </button>
             <button className="bg-purple-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-400 transition-colors border-2 border-white">
