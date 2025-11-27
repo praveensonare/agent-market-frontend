@@ -1,7 +1,25 @@
+import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Sidebar from '../../components/Sidebar'
+import CreateAgentModal, { NewAgentData } from '../../components/CreateAgentModal'
+
+interface Agent {
+  id: number
+  name: string
+  category: string
+  status: 'Published' | 'Draft'
+  clients: number
+  revenue: string
+  rating: number
+  reviews: number
+  description: string
+  monthlyGrowth: string
+}
 
 export default function SMEAgents() {
-  const agents = [
+  const location = useLocation()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [agents, setAgents] = useState<Agent[]>([
     {
       id: 1,
       name: 'Enterprise CRM Bot',
@@ -74,9 +92,33 @@ export default function SMEAgents() {
       description: 'Automates recruitment process from screening to interview scheduling.',
       monthlyGrowth: '+10%',
     },
-  ]
+  ])
 
   const categories = ['All', 'Business', 'Finance', 'Marketing', 'Support', 'Operations', 'HR']
+
+  // Auto-open modal if navigated from dashboard
+  useEffect(() => {
+    if (location.state?.openCreateModal) {
+      setIsModalOpen(true)
+    }
+  }, [location])
+
+  const handleCreateAgent = (agentData: NewAgentData) => {
+    const newAgent: Agent = {
+      id: agents.length + 1,
+      name: agentData.name,
+      category: agentData.category,
+      description: agentData.description,
+      status: 'Draft',
+      clients: 0,
+      revenue: '$0',
+      rating: 0,
+      reviews: 0,
+      monthlyGrowth: 'New',
+    }
+    setAgents([newAgent, ...agents])
+    setIsModalOpen(false)
+  }
 
   return (
     <div className="flex min-h-screen bg-gray-50">
@@ -89,7 +131,10 @@ export default function SMEAgents() {
             <h1 className="text-3xl font-bold text-gray-800 mb-2">My Agents</h1>
             <p className="text-gray-600">Manage your AI agent portfolio and track performance</p>
           </div>
-          <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg"
+          >
             + Create New Agent
           </button>
         </div>
@@ -222,6 +267,13 @@ export default function SMEAgents() {
           </div>
         </div>
       </main>
+
+      {/* Create Agent Modal */}
+      <CreateAgentModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onCreateAgent={handleCreateAgent}
+      />
     </div>
   )
 }
